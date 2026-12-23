@@ -19,7 +19,7 @@ function listar(dir) {
 function criarPrograma(raiz, pacote) {
   const arquivo = path.join(raiz, pacote, 'tsconfig.json')
   const { config } = ts.readConfigFile(arquivo, ts.sys.readFile)
-  const { options } = ts.parseJsonConfigFileContent(config, ts.sys, path.dirname(arquivo))
+  const { options } = ts.parseJsonConfigFileContent(config, ts.sys, path.dirname(arquivo), undefined, arquivo)
   const arquivos = listar(path.join(raiz, pacote, 'src'))
   const programa = ts.createProgram(arquivos, { ...options, noEmit: true, allowJs: true })
   return { arquivos, options, programa, checker: programa.getTypeChecker() }
