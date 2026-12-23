@@ -1,0 +1,8 @@
+import { it } from 'vitest'
+
+it('termina antes do erro', () => {
+  setTimeout(() => {
+    throw new Error('erro fora do teste')
+  }, 0)
+  return new Promise((pronto) => setTimeout(pronto, 50))
+})

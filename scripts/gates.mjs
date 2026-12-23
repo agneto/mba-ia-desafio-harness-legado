@@ -56,7 +56,7 @@ async function lint() {
 async function testes() {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'balcao-gates-'))
   const relatorio = path.join(pasta, 'vitest.json')
-  const r = await rodar(bin('api', 'vitest'), ['run', '--allowOnly=false', '--reporter=json', `--outputFile=${relatorio}`], path.join(raiz, 'api'))
+  const r = await rodar(bin('api', 'vitest'), ['run', '--allowOnly=false', '--reporter=default', '--reporter=json', `--outputFile.json=${relatorio}`], path.join(raiz, 'api'))
   const linhas = []
   if (fs.existsSync(relatorio)) {
     for (const arquivo of JSON.parse(fs.readFileSync(relatorio, 'utf8')).testResults) {
