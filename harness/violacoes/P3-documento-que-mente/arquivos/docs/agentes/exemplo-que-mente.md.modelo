@@ -1,0 +1,3 @@
+# Documento que cita o que não existe
+
+Antes de subir, rode `npm run migrar --prefix api` e leia `api/src/controllers/tickets.ts`.

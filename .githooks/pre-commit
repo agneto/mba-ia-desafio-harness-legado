@@ -1,0 +1,4 @@
+#!/bin/sh
+# Bloqueia o commit quando algum gate falha: G1 (tipos), G2 (lint) e todos os outros.
+# Ativado por scripts/up.mjs com: git config core.hooksPath .githooks
+exec node scripts/pre-commit.mjs G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 P1 P2 P3
