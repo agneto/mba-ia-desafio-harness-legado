@@ -1,7 +1,7 @@
 import { PrismaClient } from '@prisma/client'
-import { env } from '../config/env'
+import { banco } from '../config/banco'
 
 export const prisma = new PrismaClient({
-  datasources: { db: { url: env.DATABASE_URL } },
-  log: env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+  datasources: { db: { url: banco.DATABASE_URL } },
+  log: banco.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
 })

@@ -1,8 +1,7 @@
 import { z } from 'zod'
+import { lerVariaveis } from './variaveis'
 
-const schema = z.object({
+export const banco = lerVariaveis({
   DATABASE_URL: z.string().min(1),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 })
-
-export const env = schema.parse(process.env)

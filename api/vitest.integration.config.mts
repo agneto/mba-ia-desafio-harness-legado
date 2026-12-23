@@ -1,15 +1,9 @@
 import { defineConfig } from 'vitest/config'
 
-try {
-  process.loadEnvFile('.env')
-} catch {}
-
+// DATABASE_URL vem de scripts/integracao.mjs e aponta para o banco de teste desta cópia.
 export default defineConfig({
   test: {
     include: ['test/integration/**/*.test.ts'],
     fileParallelism: false,
-    env: {
-      DATABASE_URL: process.env.DATABASE_URL_TEST || '',
-    },
   },
 })

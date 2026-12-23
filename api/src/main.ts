@@ -1,7 +1,10 @@
-import { app } from './http/app'
+import { http } from './config/http'
+import { createApp } from './http/app'
+import { createServices } from './services'
 
-const port = process.env.PORT || 4000
+const services = createServices({ uploadDir: http.UPLOAD_DIR })
+const app = createApp(services, { webOrigin: http.WEB_ORIGIN, jwtSecret: http.JWT_SECRET })
 
-app.listen(port, () => {
-  console.log(`API rodando em http://localhost:${port}`)
+app.listen(http.PORT, () => {
+  console.log(`API rodando na porta ${http.PORT}`)
 })
