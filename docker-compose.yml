@@ -1,3 +1,5 @@
+# Um Postgres por cópia do repositório. Quem chama é scripts/up.mjs, que escolhe o nome do
+# projeto (-p) e a porta. Por isso não há porta padrão aqui.
 services:
   db:
     image: postgres:16
@@ -6,9 +8,15 @@ services:
       POSTGRES_PASSWORD: balcao
       POSTGRES_DB: balcao
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${BALCAO_DB_PORT:?rode node scripts/up.mjs}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Por TCP: no primeiro início, o Postgres temporário só atende pelo socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "balcao", "-d", "balcao"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
 
 volumes:
   pgdata:
