@@ -1,0 +1,1 @@
+export const dominio = import.meta.glob('../../api/src/domain/*.ts')

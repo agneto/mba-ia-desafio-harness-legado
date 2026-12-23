@@ -67,6 +67,10 @@ async function testes() {
     }
   }
   fs.rmSync(pasta, { recursive: true, force: true })
+  // Erro solto (promessa ou timer) reprova a execução sem reprovar teste nenhum; o arquivo só sai no texto.
+  for (const nome of new Set([...`${r.saida}${r.erro}`.matchAll(/originated in "([^"]+)" test file/g)].map((m) => m[1]))) {
+    linhas.push({ id: 'G3', arquivo: relativo(path.join('api', nome)), detalhe: 'erro não tratado durante o teste' })
+  }
   return comRede('G3', 'api', r, linhas)
 }
 
@@ -109,7 +113,7 @@ const VERIFICACOES = [
   { nome: 'tipos do front', regras: ['G1'], rodar: () => tipos('web') },
   { nome: 'lint', regras: ['G2'], rodar: lint },
   { nome: 'testes unitários', regras: ['G3'], rodar: testes },
-  { nome: 'fronteiras', regras: ['G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'P1', 'P2'], rodar: async () => (await import('../harness/regras.mjs')).verificarRegras(raiz) },
+  { nome: 'fronteiras', regras: ['G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'P1', 'P2'], rodar: async () => (await import('../harness/regras.mjs')).verificarRegras(raiz) },
   { nome: 'código morto da API', regras: ['G10'], rodar: () => codigoMorto('api') },
   { nome: 'código morto do front', regras: ['G10'], rodar: () => codigoMorto('web') },
   { nome: 'documentação', regras: ['P3'], rodar: async () => (await import('../harness/documentos.mjs')).verificarDocumentos(raiz) },
